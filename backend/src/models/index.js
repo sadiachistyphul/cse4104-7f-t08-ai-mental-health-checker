@@ -1,0 +1,15 @@
+module.exports = {
+  User: require('./User'),
+  Questionnaire: require('./Questionnaire'),
+  Question: require('./Question'),
+  ScoreBand: require('./ScoreBand'),
+  Assessment: require('./Assessment'),
+  AssessmentAnswer: require('./AssessmentAnswer'),
+  MoodEntry: require('./MoodEntry'),
+  AIAnalysis: require('./AIAnalysis'),
+  WellnessResource: require('./WellnessResource'),
+  Recommendation: require('./Recommendation'),
+  SafetyEvent: require('./SafetyEvent'),
+  CrisisContact: require('./CrisisContact'),
+  ActivityLog: require('./ActivityLog'),
+};
