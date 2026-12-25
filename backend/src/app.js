@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const helmet = require('helmet');
 const cors = require('cors');
 const morgan = require('morgan');
@@ -19,7 +20,11 @@ app.use('/api', rateLimit({
 }));
 
 app.get('/api/v1/health', (req, res) => {
-  res.json({ status: 'ok', message: 'AI Mental Health Checker API is running' });
+  res.json({
+    status: 'ok',
+    message: 'AI Mental Health Checker API is running',
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+  });
 });
 
 app.use((req, res) => {
