@@ -9,6 +9,9 @@ const userRoutes = require('./routes/userRoutes');
 const questionnaireRoutes = require('./routes/questionnaireRoutes');
 const assessmentRoutes = require('./routes/assessmentRoutes');
 const moodRoutes = require('./routes/moodRoutes');
+const wellnessRoutes = require('./routes/wellnessRoutes');
+const crisisRoutes = require('./routes/crisisRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -38,6 +41,9 @@ app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/questionnaires', questionnaireRoutes);
 app.use('/api/v1/assessments', assessmentRoutes);
 app.use('/api/v1/moods', moodRoutes);
+app.use('/api/v1/wellness-resources', wellnessRoutes);
+app.use('/api/v1/crisis-contacts', crisisRoutes);
+app.use('/api/v1/admin', adminRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ success: false, message: `Route not found: ${req.method} ${req.originalUrl}` });

@@ -1,8 +1,9 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
 const connectDB = require('../config/db');
-const { Questionnaire, Question, ScoreBand, CrisisContact } = require('../models');
+const { Questionnaire, Question, ScoreBand, CrisisContact, WellnessResource } = require('../models');
 const data = require('../../../database/seed/questionnaires.seed');
+const wellness = require('../../../database/seed/wellness.seed');
 
 (async () => {
   await connectDB();
@@ -42,6 +43,11 @@ const data = require('../../../database/seed/questionnaires.seed');
   for (const c of data.crisisContacts) {
     await CrisisContact.updateOne({ name: c.name }, { $set: { ...c, isActive: true } }, { upsert: true });
   }
+
+  for (const w of wellness) {
+    await WellnessResource.updateOne({ title: w.title }, { $set: { ...w, isActive: true } }, { upsert: true });
+  }
+  console.log(`Seeded ${wellness.length} wellness suggestions`);
 
   console.log('Seeding finished');
   await mongoose.disconnect();
