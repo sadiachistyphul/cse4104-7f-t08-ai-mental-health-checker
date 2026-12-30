@@ -3,6 +3,8 @@ import AppLayout from './components/AppLayout'
 import ProtectedRoute from './components/ProtectedRoute'
 import AuthPage from './pages/AuthPage'
 import Landing from './pages/Landing'
+import Dashboard from './pages/Dashboard'
+import Profile from './pages/Profile'
 import Placeholder from './pages/Placeholder'
 
 const page = (path, title) => (
@@ -18,13 +20,13 @@ export default function App() {
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
-          {page('/dashboard', 'Dashboard')}
+          <Route path="/dashboard" element={<Dashboard />} />
           {page('/assessment', 'Self-Assessment')}
           {page('/mood', 'Mood Entry')}
           {page('/ai', 'AI Insights')}
           {page('/wellness', 'Wellness')}
           {page('/crisis', 'Crisis Support')}
-          {page('/profile', 'Profile')}
+          <Route path="/profile" element={<Profile />} />
           <Route element={<ProtectedRoute role="admin" />}>
             {page('/admin', 'Admin Panel')}
           </Route>
@@ -35,5 +37,7 @@ export default function App() {
     </Routes>
   )
 }
+
+
 
 

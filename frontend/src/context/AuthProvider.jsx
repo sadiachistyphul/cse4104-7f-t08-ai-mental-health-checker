@@ -29,6 +29,11 @@ export default function AuthProvider({ children }) {
     return user
   }
 
+  const updateUser = (next) => {
+    localStorage.setItem('user', JSON.stringify(next))
+    setUser(next)
+  }
+
   const register = (form) => api.post('/auth/register', form)
 
   const logout = async () => {
@@ -43,8 +48,9 @@ export default function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout }}>
+    <AuthContext.Provider value={{ user, login, register, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   )
 }
+
