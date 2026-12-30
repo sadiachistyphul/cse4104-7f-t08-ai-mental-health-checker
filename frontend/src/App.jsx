@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard'
 import Profile from './pages/Profile'
 import Assessment from './pages/Assessment'
 import Crisis from './pages/Crisis'
+import Mood from './pages/Mood'
 import Placeholder from './pages/Placeholder'
 
 const page = (path, title) => (
@@ -24,7 +25,7 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/assessment" element={<Assessment />} />
-          {page('/mood', 'Mood Entry')}
+          <Route path="/mood" element={<Mood />} />
           {page('/ai', 'AI Insights')}
           {page('/wellness', 'Wellness')}
           <Route path="/crisis" element={<Crisis />} />
@@ -39,6 +40,7 @@ export default function App() {
     </Routes>
   )
 }
+
 
 
 
