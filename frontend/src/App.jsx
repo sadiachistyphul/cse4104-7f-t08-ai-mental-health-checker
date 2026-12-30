@@ -10,11 +10,7 @@ import Crisis from './pages/Crisis'
 import Mood from './pages/Mood'
 import AiInsights from './pages/AiInsights'
 import Wellness from './pages/Wellness'
-import Placeholder from './pages/Placeholder'
-
-const page = (path, title) => (
-  <Route key={path} path={path} element={<Placeholder title={title} />} />
-)
+import Admin from './pages/Admin'
 
 export default function App() {
   return (
@@ -33,7 +29,7 @@ export default function App() {
           <Route path="/crisis" element={<Crisis />} />
           <Route path="/profile" element={<Profile />} />
           <Route element={<ProtectedRoute role="admin" />}>
-            {page('/admin', 'Admin Panel')}
+            <Route path="/admin" element={<Admin />} />
           </Route>
         </Route>
       </Route>
@@ -42,11 +38,3 @@ export default function App() {
     </Routes>
   )
 }
-
-
-
-
-
-
-
-
