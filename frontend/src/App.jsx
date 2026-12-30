@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from './components/AppLayout'
 import ProtectedRoute from './components/ProtectedRoute'
+import AuthPage from './pages/AuthPage'
+import Landing from './pages/Landing'
 import Placeholder from './pages/Placeholder'
 
 const page = (path, title) => (
@@ -10,9 +12,9 @@ const page = (path, title) => (
 export default function App() {
   return (
     <Routes>
-      {page('/', 'Home')}
-      {page('/login', 'Login')}
-      {page('/register', 'Register')}
+      <Route path="/" element={<Landing />} />
+      <Route path="/login" element={<AuthPage key="login" mode="login" />} />
+      <Route path="/register" element={<AuthPage key="register" mode="register" />} />
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
@@ -33,3 +35,5 @@ export default function App() {
     </Routes>
   )
 }
+
+
