@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #F4F3EC;
+  --color-surface: #FDFCF7;
+  --color-primary: #3D5F4D;
+  --color-sage: #E3EAD9;
+  --color-peach: #EADFD2;
+  --color-ink: #26332D;
+  --color-muted: #6B786F;
+  --color-danger: #A3473B;
+  --font-heading: "Lora", serif;
+  --font-body: "Inter", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
