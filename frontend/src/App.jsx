@@ -1,24 +1,35 @@
-import { useEffect, useState } from 'react'
-import axios from 'axios'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import AppLayout from './components/AppLayout'
+import ProtectedRoute from './components/ProtectedRoute'
+import Placeholder from './pages/Placeholder'
+
+const page = (path, title) => (
+  <Route key={path} path={path} element={<Placeholder title={title} />} />
+)
 
 export default function App() {
-  const [status, setStatus] = useState('Checking server...')
-
-  useEffect(() => {
-    axios
-      .get(`${import.meta.env.VITE_API_URL}/health`, { timeout: 5000 })
-      .then((res) => setStatus(res.data.message))
-      .catch(() => setStatus('Cannot reach the server.'))
-  }, [])
-
   return (
-    <main className="min-h-screen flex items-center justify-center p-4">
-      <div className="bg-surface rounded-2xl p-8 text-center shadow-sm">
-        <h1 className="font-heading text-2xl text-primary">
-          AI Mental Health Checker
-        </h1>
-        <p className="mt-3 text-muted">{status}</p>
-      </div>
-    </main>
+    <Routes>
+      {page('/', 'Home')}
+      {page('/login', 'Login')}
+      {page('/register', 'Register')}
+
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          {page('/dashboard', 'Dashboard')}
+          {page('/assessment', 'Self-Assessment')}
+          {page('/mood', 'Mood Entry')}
+          {page('/ai', 'AI Insights')}
+          {page('/wellness', 'Wellness')}
+          {page('/crisis', 'Crisis Support')}
+          {page('/profile', 'Profile')}
+          <Route element={<ProtectedRoute role="admin" />}>
+            {page('/admin', 'Admin Panel')}
+          </Route>
+        </Route>
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
