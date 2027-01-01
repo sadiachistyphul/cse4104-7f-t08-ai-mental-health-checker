@@ -1,0 +1,46 @@
+PASS | Health check | GET /health | expected 200, got 200
+PASS | Register | POST /auth/register | expected 201, got 201
+PASS | Duplicate email rejected | POST /auth/register | expected 409, got 409
+PASS | Weak password rejected | POST /auth/register | expected 400, got 400
+PASS | Consent required | POST /auth/register | expected 400, got 400
+PASS | Wrong password rejected | POST /auth/login | expected 401, got 401
+PASS | Login | POST /auth/login | expected 200, got 200
+PASS | No token blocked | GET /users/me | expected 401, got 401
+PASS | Get profile | GET /users/me | expected 200, got 200
+PASS | Update name | PUT /users/me | expected 200, got 200
+PASS | Wrong current password | PUT /users/me/password | expected 400, got 400
+PASS | Change password | PUT /users/me/password | expected 200, got 200
+PASS | List questionnaires | GET /questionnaires | expected 200, got 200
+PASS | Get GAD-7 | GET /questionnaires/:id | expected 200, got 200
+PASS | GAD-7 all zero scores 0 | POST /assessments | expected 201, got 201
+PASS | GAD-7 all three scores maximum | POST /assessments | expected 201, got 201
+PASS | GAD-7 missing answers rejected | POST /assessments | expected 400, got 400
+PASS | GAD-7 get result | GET /assessments/:id | expected 200, got 200
+PASS | Get PHQ-9 | GET /questionnaires/:id | expected 200, got 200
+PASS | PHQ-9 all zero scores 0 | POST /assessments | expected 201, got 201
+PASS | PHQ-9 all three scores maximum | POST /assessments | expected 201, got 201
+PASS | PHQ-9 missing answers rejected | POST /assessments | expected 400, got 400
+PASS | PHQ-9 item 9 triggers crisis message | POST /assessments | expected 201, got 201
+PASS | PHQ-9 get result | GET /assessments/:id | expected 200, got 200
+PASS | Assessment history | GET /assessments | expected 200, got 200
+PASS | Create mood | POST /moods | expected 201, got 201
+PASS | Invalid mood rejected | POST /moods | expected 400, got 400
+PASS | List moods | GET /moods | expected 200, got 200
+PASS | Get mood | GET /moods/:id | expected 200, got 200
+PASS | Update mood | PUT /moods/:id | expected 200, got 200
+PASS | Crisis phrase triggers message | PUT /moods/:id | expected 200, got 200
+PASS | Delete mood | DELETE /moods/:id | expected 200, got 200
+PASS | Deleted mood not found | GET /moods/:id | expected 404, got 404
+PASS | List wellness | GET /wellness-resources | expected 200, got 200
+PASS | Get wellness item | GET /wellness-resources/:id | expected 200, got 200
+PASS | Unknown category rejected | GET /wellness-resources?category=xyz | expected 400, got 400
+PASS | Crisis contacts | GET /crisis-contacts | expected 200, got 200
+PASS | Normal user blocked from admin | GET /admin/users | expected 403, got 403
+PASS | Normal user blocked from admin | GET /admin/stats | expected 403, got 403
+PASS | Normal user blocked from admin | GET /admin/logs | expected 403, got 403
+PASS | Unknown route | GET /nothing | expected 404, got 404
+PASS | Logout | POST /auth/logout | expected 200, got 200
+PASS | Delete needs correct password | DELETE /users/me | expected 400, got 400
+PASS | Delete account and data | DELETE /users/me | expected 200, got 200
+PASS | Deleted user cannot log in | POST /auth/login | expected 401, got 401
+Total 45 | Passed 45 | Failed 0
