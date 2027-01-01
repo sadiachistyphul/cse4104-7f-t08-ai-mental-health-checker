@@ -51,7 +51,7 @@ export default function Dashboard() {
           ) : <p className="text-muted">No assessments yet.</p>}
         </Card>
         <Card title="AI reflection" to="/ai" action="View AI Insights">
-          <p className="text-muted">AI summaries are coming soon.</p>
+          <p className="text-muted">Get a supportive summary of your check-ins.</p>
         </Card>
       </div>
     </section>

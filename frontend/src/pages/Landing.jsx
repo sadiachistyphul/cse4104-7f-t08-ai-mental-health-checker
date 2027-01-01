@@ -4,7 +4,7 @@ import { useAuth } from '../context/useAuth'
 const features = [
   ['Notice your patterns', 'Track mood, stress and sleep over time.'],
   ['Guided self-assessment', 'PHQ-9 and GAD-7 style checks with rule-based scoring.'],
-  ['Supportive AI summaries', 'Kind, non-diagnostic reflections (coming soon).'],
+  ['Supportive AI summaries', 'Kind, non-diagnostic reflections.'],
   ['Safety first', 'Fixed crisis support messages, never written by AI.'],
 ]
 
