@@ -12,6 +12,7 @@ const moodRoutes = require('./routes/moodRoutes');
 const wellnessRoutes = require('./routes/wellnessRoutes');
 const crisisRoutes = require('./routes/crisisRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const aiRoutes = require('./routes/aiRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -44,6 +45,7 @@ app.use('/api/v1/moods', moodRoutes);
 app.use('/api/v1/wellness-resources', wellnessRoutes);
 app.use('/api/v1/crisis-contacts', crisisRoutes);
 app.use('/api/v1/admin', adminRoutes);
+app.use('/api/v1/ai', aiRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ success: false, message: `Route not found: ${req.method} ${req.originalUrl}` });
