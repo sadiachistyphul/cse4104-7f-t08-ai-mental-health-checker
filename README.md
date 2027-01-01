@@ -18,7 +18,7 @@ A web application that helps people check in on their mental well-being. Develop
 - Rule-based crisis support message
 - Wellness library, profile management and admin panel
 
-AI reflections are planned and not yet available.
+AI reflections use Google Gemini (see ai/README.md). Set GEMINI_API_KEY and GEMINI_MODEL in backend/.env. Use made-up test data only.
 
 ## Technology
 React, Vite, Tailwind CSS, React Router, Axios, Recharts, Node.js, Express, MongoDB Atlas, Mongoose, JWT, bcrypt
